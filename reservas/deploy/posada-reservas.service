@@ -1,0 +1,22 @@
+[Unit]
+Description=Posada Bitacora - panel de reservas
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/www/posada-bitacora/reservas
+# MONGODB_URI, DB_NAME y ACCESS_TOKEN (no van en git)
+EnvironmentFile=/etc/posada-reservas/env
+Environment=NODE_ENV=production PORT=4100 HOST=127.0.0.1
+ExecStart=/root/.nvm/versions/node/v22.20.0/bin/node src/server.js
+Restart=always
+RestartSec=5
+MemoryMax=200M
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+
+[Install]
+WantedBy=multi-user.target

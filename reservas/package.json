@@ -1,0 +1,19 @@
+{
+  "name": "posada-bitacora-reservas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Panel para administrar las reservas de Posada Bitácora",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongodb": "^6.12.0"
+  }
+}
