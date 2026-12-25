@@ -244,6 +244,169 @@ section > .wrap { position: relative; z-index: 1; }
 /* Tweaks panel polish ---------------------------- */
 .tweaks-host { z-index: 9999; }
 
+/* Mapa de ubicación ------------------------------ */
+.mapa {
+  position: relative;
+  container-type: inline-size;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--sand-soft);
+}
+.mapa-lienzo { position: relative; width: 100%; aspect-ratio: 1 / 1.09; max-height: 600px; overflow: hidden; }
+.mapa-lienzo > svg { display: block; width: 100%; height: 100%; }
+
+.mapa-mar-cerca { stop-color: #2C7776; }
+.mapa-mar-lejos { stop-color: #1C5453; }
+.mapa-bajo-1 { stroke: #35827F; }
+.mapa-bajo-2 { stroke: #46928D; }
+.mapa-bajo-3 { stroke: #62A8A0; }
+.mapa-bajo-4 { stroke: #8FC7BC; }
+.mapa-isobata { stroke: rgba(255, 255, 255, 0.16); }
+.mapa-reticula line { stroke: var(--sand-soft); stroke-width: 1; opacity: 0.12; }
+.mapa-arrecife { fill: #7FC0B5; }
+.mapa-arrecife-borde { stroke: #D3EDE3; stroke-opacity: 0.8; }
+#mapa-coral circle { fill: #D3EDE3; }
+.mapa-tierra { fill: #EFE2CA; }
+.mapa-manglar { fill: #A9C3A6; }
+.mapa-laguna { fill: #8FC7BC; }
+.mapa-playa { fill: #FBE9BE; }
+.mapa-orilla { fill: none; stroke: var(--teal-deep); stroke-opacity: 0.55; }
+.mapa-calle { fill: none; stroke: #FFFAF0; }
+.mapa-muelle { fill: none; stroke: var(--teal-deep); }
+.mapa-ruta { fill: none; stroke: #FFD9CF; }
+.mapa-llegada { fill: var(--coral); stroke: #fff; stroke-width: 1.6; }
+
+/* Textos del mapa: primero teléfono; abajo crecen con el ancho del recuadro */
+.mapa-nombre {
+  font: 500 14px/1 var(--font-display);
+  fill: #fff;
+  paint-order: stroke;
+  stroke: rgba(24, 74, 73, 0.75); stroke-width: 3px; stroke-linejoin: round;
+}
+.mapa-nombre-menor { font-size: 13px; fill-opacity: 0.85; }
+.mapa-dist { font: 500 10.5px/1 var(--font-mono); letter-spacing: 0.04em; fill: #FFD9CF; }
+.mapa-pueblo {
+  font: 500 15px/1 var(--font-display); letter-spacing: 0.03em;
+  fill: var(--ink);
+  paint-order: stroke; stroke: #EFE2CA; stroke-width: 5px; stroke-linejoin: round;
+}
+.mapa-refugio {
+  font: 500 13px/1 var(--font-display);
+  fill: #24503F;
+  paint-order: stroke; stroke: rgba(239, 226, 202, 0.8); stroke-width: 3px; stroke-linejoin: round;
+}
+.mapa-golfete { font: 400 25px/0.9 var(--font-script); fill: #fff; fill-opacity: 0.85; }
+.mapa-caribe { font: 400 clamp(18px, 6.8cqi, 34px)/0.9 var(--font-script); fill: #fff; fill-opacity: 0.38; }
+.mapa-escala path { fill: none; stroke: #fff; stroke-width: 1.4; }
+.mapa-escala text { font: 500 10.5px/1 var(--font-mono); fill: #fff; }
+.mapa-rosa circle { fill: none; stroke: #fff; stroke-opacity: 0.35; }
+.mapa-rosa path { fill: #fff; }
+.mapa-rosa .mapa-rosa-fina { fill-opacity: 0.45; }
+.mapa-rosa .mapa-rosa-sombra { fill: var(--coral); }
+.mapa-rosa text { font: 600 13px/1 var(--font-display); fill: #fff; }
+.mapa-credito { padding: 8px 14px 0; font-size: 0.68rem; color: var(--ink-soft); }
+.mapa-credito a:hover { text-decoration: underline; }
+
+/* La posada: el punto exacto y su letrero */
+.mapa-pin { position: absolute; z-index: 1; }
+.mapa-punto {
+  position: absolute; left: -9px; top: -9px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #E2644C;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(20, 50, 50, 0.45);
+}
+.mapa-punto::before {
+  content: ""; position: absolute; inset: -3px; z-index: -1;
+  border-radius: 50%;
+  background: #E2644C;
+  animation: mapa-pulso 2.6s ease-out infinite;
+}
+@keyframes mapa-pulso {
+  from { transform: scale(1); opacity: 0.55; }
+  to   { transform: scale(3.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .mapa-punto::before { animation: none; opacity: 0; } }
+.mapa-letrero {
+  position: absolute;
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 11px 6px 8px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--teal);
+  font: 500 0.8rem/1.05 var(--font-display);
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -8px rgba(20, 50, 50, 0.55);
+}
+.mapa-letrero span { display: grid; gap: 1px; }
+.mapa-letrero::after {
+  content: ""; position: absolute;
+  width: 11px; height: 11px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+.mapa-letrero-posada { right: 17px; top: 0; transform: translateY(-50%); }
+.mapa-letrero-posada::after { right: -4px; top: calc(50% - 5.5px); }
+.mapa-letrero-posada b { font-size: 1.5em; line-height: 0.95; }
+.mapa-letrero-malecon { right: -13px; bottom: 11px; color: var(--ink); }
+.mapa-letrero-malecon::after { right: 7.5px; bottom: -4px; }
+.mapa-letrero-malecon svg { color: #C97F12; }
+.mapa-letrero-malecon b { font-weight: 600; }
+.mapa-letrero-malecon small { font: 500 0.82em/1.1 var(--font-body); color: var(--ink-soft); }
+
+/* El malecón y los tramos a pie */
+.mapa-paseo { fill: #F3AE3D; stroke: #F3AE3D; }
+.mapa-camino { fill: none; stroke: #D9533B; }
+#mapa-flecha path { fill: #D9533B; stroke: none; }
+.mapa-nombre-pie { font: 600 11.5px/1 var(--font-body); }
+
+.mapa-malecon { display: block; width: calc(100% - 28px); height: 190px; margin: 12px 14px 0; border-radius: 12px; }
+.mapa-malecon-mar { fill: #2C7776; }
+.mapa-malecon-posada { fill: #E2644C; stroke: #fff; stroke-width: 3; }
+.mapa-malecon .mapa-nombre { font-size: 15px; }
+.mapa-malecon .mapa-nombre-pie { font-size: 12.5px; }
+.mapa-ficha-texto { padding: 22px 22px 26px; }
+.mapa-ficha .mapa-coord { color: var(--teal); margin-bottom: 10px; }
+.mapa-ficha p { margin: 8px 0 20px; font-size: 0.95rem; color: var(--ink-soft); }
+@container (max-width: 320px) { .mapa-rosa, .mapa-letrero-posada svg { display: none; } }
+@container (min-width: 680px) {
+  .mapa-lienzo { aspect-ratio: auto; height: 540px; }
+  .mapa-nombre { font-size: 16px; }
+  .mapa-nombre-menor { font-size: 13px; }
+  .mapa-nombre-pie { font-size: 12px; }
+  .mapa-dist { font-size: 11px; }
+  .mapa-pueblo { font-size: 19px; }
+  .mapa-refugio { font-size: 14px; stroke: none; }
+  .mapa-caribe { font-size: 44px; }
+  .mapa-letrero { font-size: 1rem; padding: 9px 15px 9px 11px; border-radius: 999px; }
+  .mapa-letrero span { display: flex; align-items: baseline; gap: 7px; }
+  .mapa-letrero-posada b { line-height: 0.7; }
+  .mapa-letrero-malecon { font-size: 0.92rem; padding: 7px 14px 7px 10px; right: -20px; }
+  .mapa-letrero-malecon::after { right: 14.5px; }
+  .mapa-ficha { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+  .mapa-malecon { height: calc(100% - 28px); min-height: 230px; margin: 14px; }
+}
+@container (min-width: 1080px) {
+  .mapa-lienzo { height: 600px; }
+  .mapa-caribe { font-size: 56px; fill-opacity: 0.3; }
+  .mapa-ficha {
+    display: block;
+    position: absolute; top: 28px; right: 28px; width: 300px;
+    overflow: hidden;
+    background: var(--sand-soft);
+    border-radius: 14px;
+    box-shadow: 0 24px 50px -20px rgba(10, 40, 40, 0.6);
+  }
+  .mapa-malecon { width: 100%; height: 190px; min-height: 0; margin: 0; border-radius: 0; }
+  .mapa-credito {
+    position: absolute; left: 8px; bottom: 8px;
+    padding: 2px 7px; border-radius: 6px;
+    background: rgba(250, 243, 231, 0.82);
+  }
+}
+
 /* Utility ---------------------------------------- */
 .grid { display: grid; gap: 28px; }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }

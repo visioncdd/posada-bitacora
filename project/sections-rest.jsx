@@ -200,16 +200,7 @@ const Ubicacion = () => (
         <h2>A orilla de playa, en Chichiriviche.</h2>
       </div>
 
-      <div style={{
-        position: "relative",
-        aspectRatio: "16/7",
-        borderRadius: 18,
-        overflow: "hidden",
-        border: "1px solid var(--line)",
-        background: "var(--sand)",
-      }}>
-        <MapPlaceholder />
-      </div>
+      <MapaUbicacion />
 
       <div className="grid grid-3" style={{ marginTop: 40 }}>
         <RouteCard title="Desde Caracas" time="≈ 4 hrs" detail="Por la autopista regional, vía Valencia → Morón → Chichiriviche." />
@@ -233,56 +224,6 @@ const RouteCard = ({ title, time, detail }) => (
     </div>
     <p style={{ marginTop: 12, color: "var(--ink-soft)", fontSize: "0.95rem" }}>{detail}</p>
   </div>
-);
-
-const MapPlaceholder = () => (
-  <svg viewBox="0 0 1200 525" width="100%" height="100%" style={{ display: "block" }}>
-    <defs>
-      <pattern id="seapat" width="40" height="40" patternUnits="userSpaceOnUse">
-        <path d="M0 20 Q 10 15, 20 20 T 40 20" stroke="var(--teal-soft)" strokeWidth="1" fill="none" opacity="0.4" />
-      </pattern>
-    </defs>
-    {/* Sea */}
-    <rect width="1200" height="525" fill="var(--teal)" opacity="0.18" />
-    <rect width="1200" height="525" fill="url(#seapat)" />
-    {/* Coast */}
-    <path d="M0 380 C 200 360, 360 400, 560 380 C 720 365, 880 410, 1080 395 L 1200 410 L 1200 525 L 0 525 Z"
-          fill="var(--sand)" stroke="var(--coral)" strokeWidth="1.5" strokeDasharray="3 4" />
-    {/* Cayo Sal — izquierda */}
-    <ellipse cx="320" cy="220" rx="58" ry="22" fill="var(--sand)" stroke="var(--coral)" strokeWidth="1.2" strokeDasharray="3 4" />
-    {/* Cayo Muerto — al frente (centro, arriba del pin) */}
-    <ellipse cx="620" cy="180" rx="48" ry="20" fill="var(--sand)" stroke="var(--coral)" strokeWidth="1.2" strokeDasharray="3 4" />
-    {/* Cayo Peraza — detrás (más arriba, hacia el horizonte) */}
-    <ellipse cx="620" cy="90" rx="70" ry="24" fill="var(--sand)" stroke="var(--coral)" strokeWidth="1.2" strokeDasharray="3 4" />
-    {/* Varadero — derecha */}
-    <ellipse cx="900" cy="240" rx="64" ry="22" fill="var(--sand)" stroke="var(--coral)" strokeWidth="1.2" strokeDasharray="3 4" />
-
-    {/* Línea punteada del trayecto al cayo */}
-    <path d="M 620 395 Q 620 280, 620 200" stroke="var(--coral-deep)" strokeWidth="1.4" strokeDasharray="2 5" fill="none" opacity="0.7" />
-
-    {/* Pin */}
-    <g transform="translate(620, 395)">
-      <circle r="38" fill="var(--coral)" opacity="0.25" />
-      <circle r="20" fill="var(--coral)" opacity="0.4" />
-      <circle r="9" fill="var(--teal)" />
-      <circle r="3" fill="#fff" />
-      <text x="0" y="-30" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="11" fill="var(--ink)" letterSpacing="2">POSADA BITÁCORA</text>
-    </g>
-    {/* Labels */}
-    <text x="320" y="200" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="10" fill="var(--ink-soft)" letterSpacing="2">CAYO SAL</text>
-    <text x="620" y="160" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="10" fill="var(--ink-soft)" letterSpacing="2">CAYO MUERTO</text>
-    <text x="620" y="68" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="10" fill="var(--ink-soft)" letterSpacing="2">CAYO PERAZA</text>
-    <text x="900" y="220" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="10" fill="var(--ink-soft)" letterSpacing="2">VARADERO</text>
-    <text x="100" y="490" fontFamily="var(--font-display)" fontSize="22" fill="var(--ink)" fontStyle="italic" opacity="0.7">Chichiriviche</text>
-    <text x="60" y="40"  fontFamily="var(--font-mono)" fontSize="11" fill="var(--ink-soft)" letterSpacing="3">MAR CARIBE</text>
-    {/* Compass */}
-    <g transform="translate(1100, 90)">
-      <circle r="32" fill="var(--sand-soft)" stroke="var(--line)" />
-      <path d="M0 -22 L 5 0 L 0 22 L -5 0 Z" fill="var(--teal)" />
-      <path d="M-22 0 L 0 5 L 22 0 L 0 -5 Z" fill="var(--coral)" />
-      <text x="0" y="-12" textAnchor="middle" fontFamily="var(--font-mono)" fontSize="10" fill="var(--ink)">N</text>
-    </g>
-  </svg>
 );
 
 /* RESERVAR ---------------------------------------------- */
