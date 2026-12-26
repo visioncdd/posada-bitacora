@@ -22,3 +22,6 @@ npm-debug.log*
 *.tmp
 *.bak
 ~*
+
+# Herramientas para compilar la web
+compilar/node_modules/

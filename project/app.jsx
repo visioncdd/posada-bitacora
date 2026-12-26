@@ -1,6 +1,4 @@
 /* App principal con Tweaks */
-const { useState: useStateApp } = React;
-
 const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
   "style": "bitacora",
   "heroLayout": "split",
@@ -24,22 +22,8 @@ const FONT_BODY_OPTIONS = [
   { value: "Nunito Sans",   label: "Nunito" },
 ];
 
-function App() {
-  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
-
-  // Apply CSS vars
-  React.useEffect(() => {
-    document.documentElement.dataset.style = tweaks.style;
-    document.documentElement.dataset.cards = tweaks.cardStyle;
-    document.documentElement.style.setProperty("--density", tweaks.density);
-    document.documentElement.style.setProperty("--shells", tweaks.showShells ? 1 : 0);
-    document.documentElement.style.setProperty("--font-display", `"${tweaks.fontDisplay}", Georgia, serif`);
-    document.documentElement.style.setProperty("--font-body", `"${tweaks.fontBody}", system-ui, sans-serif`);
-  }, [tweaks]);
-
-  // Inject shell SVG as background
-  React.useEffect(() => {
-    const shellSvg = `data:image/svg+xml;utf8,${encodeURIComponent(`
+// Lo que va en <html>: compilar.mjs lo deja escrito en la página y App lo actualiza si cambian los ajustes.
+const shellSvg = `data:image/svg+xml;utf8,${encodeURIComponent(`
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23D08878' stroke-width='0.7' stroke-linecap='round'>
 <path d='M50 12 C 22 14, 8 50, 18 78 C 28 90, 72 90, 82 78 C 92 50, 78 14, 50 12 Z'/>
 <path d='M50 12 L 50 88'/>
@@ -48,8 +32,25 @@ function App() {
 <path d='M50 18 C 44 32, 38 62, 38 86'/>
 <path d='M50 18 C 56 32, 62 62, 62 86'/>
 </svg>`).replace(/%23/g, "%23")}`;
-    document.documentElement.style.setProperty("--shell-svg", `url("${shellSvg}")`);
-  }, []);
+const atributosRaiz = (tweaks) => ({
+  datos: { style: tweaks.style, cards: tweaks.cardStyle },
+  variables: {
+    "--density": tweaks.density,
+    "--shells": tweaks.showShells ? 1 : 0,
+    "--font-display": `"${tweaks.fontDisplay}", Georgia, serif`,
+    "--font-body": `"${tweaks.fontBody}", system-ui, sans-serif`,
+    "--shell-svg": `url("${shellSvg}")`,
+  },
+});
+
+function App() {
+  const [tweaks, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  React.useEffect(() => {
+    const { datos, variables } = atributosRaiz(tweaks);
+    Object.assign(document.documentElement.dataset, datos);
+    for (const [k, v] of Object.entries(variables)) document.documentElement.style.setProperty(k, v);
+  }, [tweaks]);
 
   return (
     <>
@@ -121,5 +122,3 @@ function App() {
     </>
   );
 }
-
-ReactDOM.createRoot(document.getElementById("root")).render(<App />);

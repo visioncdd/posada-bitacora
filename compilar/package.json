@@ -1,0 +1,14 @@
+{
+  "name": "posada-bitacora-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compilar": "node compilar.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "sharp": "0.35.6"
+  }
+}

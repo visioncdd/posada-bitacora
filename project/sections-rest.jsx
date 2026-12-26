@@ -29,21 +29,12 @@ const Habitaciones = ({ cardStyle }) => (
   </section>
 );
 
-const ROOM_PHOTOS = {
-  "sextuple-a":  window.__resources.sextupleA,
-  "quintuple":   window.__resources.quintuple,
-  "cuadruple":   window.__resources.cuadruple,
-  "triple":      window.__resources.triple,
-  "matrimonial": window.__resources.matrimonial,
-};
-
 const RoomCard = ({ room }) => {
-  const photo = ROOM_PHOTOS[room.id];
   return (
   <article className="card">
     <div className="card-img">
-      {photo
-        ? <img src={photo} alt={room.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+      {FOTOS[room.id]
+        ? <Foto nombre={room.id} sizes="(max-width: 640px) calc(100vw - 34px), (max-width: 1000px) 48vw, 360px" alt={room.name} />
         : <div className="placeholder"><span>Foto · {room.name}</span></div>}
       <div style={{
         position: "absolute", top: 14, left: 14,
@@ -86,7 +77,7 @@ const Paseos = ({ showShells }) => (
     <div className="wrap">
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56, alignItems: "stretch" }}>
         <div style={{ position: "relative", borderRadius: 14, overflow: "hidden", minHeight: 420 }}>
-          <img src={window.__resources.lanchaCuare} alt="Lancha en aguas turquesas rumbo al Refugio de Cuare" style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0 }} />
+          <Foto nombre="lancha-cuare" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1240px) 45vw, 541px" alt="Lancha en aguas turquesas rumbo al Refugio de Cuare" style={{ position: "absolute", inset: 0 }} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <div className="eyebrow"><Boat size={16} /> Hospedaje y Paseos</div>
@@ -179,9 +170,8 @@ const FAQ = () => {
                   {open === i ? "−" : "+"}
                 </span>
               </button>
-              {open === i && (
-                <p style={{ marginTop: 14, color: "var(--ink-soft)", maxWidth: "60ch" }}>{f.a}</p>
-              )}
+              {/* Siempre en la página, aunque esté cerrada, para que la lean los buscadores */}
+              <p hidden={open !== i} style={{ marginTop: 14, color: "var(--ink-soft)", maxWidth: "60ch" }}>{f.a}</p>
             </div>
           ))}
           <div style={{ borderTop: "1px solid var(--line)" }} />

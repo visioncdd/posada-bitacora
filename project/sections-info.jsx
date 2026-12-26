@@ -49,14 +49,14 @@ const AreasComunes = () => (
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
           <div style={{ aspectRatio: "3/4", borderRadius: 14, overflow: "hidden", position: "relative" }}>
-            <img src={window.__resources.piscina} alt="Piscina ecológica marina con vista al mar" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            <Foto nombre="piscina" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1240px) 24vw, 287px" alt="Piscina ecológica marina con vista al mar" />
           </div>
           <div style={{ display: "grid", gap: 16, marginTop: 36 }}>
             <div style={{ aspectRatio: "1", borderRadius: 14, overflow: "hidden", position: "relative" }}>
-              <img src={window.__resources.mirador} alt="Mirador panorámico al atardecer con vista al mar y lanchas" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <Foto nombre="mirador" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1240px) 24vw, 287px" alt="Mirador panorámico al atardecer con vista al mar y lanchas" />
             </div>
             <div style={{ aspectRatio: "1", borderRadius: 14, overflow: "hidden", position: "relative" }}>
-              <img src={window.__resources.cocina} alt="Cocina equipada de la posada" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              <Foto nombre="cocina" sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1240px) 24vw, 287px" alt="Cocina equipada de la posada" />
             </div>
           </div>
         </div>

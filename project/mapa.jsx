@@ -97,6 +97,7 @@ const MapaUbicacion = () => {
   React.useLayoutEffect(() => {
     const medir = () => {
       const w = lienzo.current.clientWidth;
+      if (!w) return; // la ventana aún no tiene tamaño (pestaña en segundo plano): el observador avisa cuando lo tenga
       // Si la ficha flota (lo decide styles.css), el mapa se centra en lo que queda libre a su izquierda.
       const flota = getComputedStyle(ficha.current).position === "absolute";
       setMedida({ w, h: lienzo.current.clientHeight, libre: flota ? ficha.current.offsetLeft : w });

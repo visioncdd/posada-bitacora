@@ -53,7 +53,7 @@ const HeroSplit = ({ showShells }) => (
         </div>
       </div>
       <div style={{ position: "relative", aspectRatio: "4/5", borderRadius: 18, overflow: "hidden", boxShadow: "0 30px 60px -30px rgba(0,0,0,0.3)" }}>
-        <img src={window.__resources.posadaFrente} alt="Frente de la Posada Bitácora con el mar" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <Foto nombre="posada-frente" prioridad sizes="(max-width: 820px) calc(100vw - 32px), (max-width: 1240px) 42vw, 511px" alt="Frente de la Posada Bitácora con el mar" />
       </div>
     </div>
   </section>
@@ -107,7 +107,7 @@ const HeroImage = () => (
     position: "relative",
     boxShadow: "0 40px 80px -40px rgba(0,0,0,0.3)",
   }}>
-    <img src={window.__resources.posadaFrente} alt="Frente de la Posada Bitácora con el mar" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 40%" }} />
+    <Foto nombre="posada-frente" prioridad sizes="(max-width: 1240px) 100vw, 1128px" alt="Frente de la Posada Bitácora con el mar" style={{ objectPosition: "center 40%" }} />
   </div>
 );
 
@@ -136,7 +136,8 @@ const Sobre = ({ showShells }) => (
     {showShells && <div className="shells-bg" />}
     <div className="wrap" style={{ display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: 64, alignItems: "center" }}>
       <div style={{ aspectRatio: "4/5", borderRadius: 14, overflow: "hidden", position: "relative" }}>
-        <img src={window.__resources.areasComunes} alt="Áreas comunes de la Posada Bitácora" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        {/* Foto apaisada en un marco vertical: se ve recortada y hace falta 1,67 veces el ancho del marco */}
+        <Foto nombre="areas-comunes" sizes="(max-width: 820px) calc(167vw - 54px), (max-width: 1240px) 66vw, 814px" alt="Áreas comunes de la Posada Bitácora" />
       </div>
       <div>
         <div className="eyebrow">Nuestra historia</div>
